@@ -1,0 +1,12 @@
+mcp==2.4.1
+amulet-core==1.9.54
+# leveldb 1.1+ has no Windows wheel and needs Visual Studio 2026 to build
+amulet-leveldb==1.0.7
+# 3D models; DracoPy reads the packed files museums use
+trimesh==5.2.6
+DracoPy==2.2.0
+# both for .3mf
+networkx==3.7
+lxml==6.2.1
+pytest
+pillow

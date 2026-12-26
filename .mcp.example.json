@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "amulet": {
+      "command": "C:\\path\\to\\amulet-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "amulet_mcp"],
+      "env": { "PYTHONPATH": "C:\\path\\to\\amulet-mcp" }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+# Wave arena: press the button inside, survive 5 waves. Built with build_commands.
+number playing = 0
+number resting = 0
+number wave = 0
+number left = 0
+score coins
+
+let arena = -15 -61 10 to 15 -45 40
+let door = 0 -60 4
+
+start:
+    time set midnight
+    gamerule dodaylightcycle false
+    gamerule domobspawning false
+    gamerule sendcommandfeedback false
+    scoreboard objectives setdisplay sidebar coins
+
+when player joins:
+    gamemode adventure @s
+    tp @s $door 0 0
+    message "Walk into the arena and press the button."
+
+when powered at 0 -60 25:
+    if playing = 0:
+        playing = 1
+        wave = 0
+        for players where in $arena:
+            clear @s
+            give @s iron_sword
+            give @s bread 8
+            effect @s instant_health 1 5 true
+
+every tick:
+    if playing = 1:
+        left = count @e[type=husk]
+        actionbar "Wave {wave}   Husks left: {left}"
+
+# A wave starts when nothing is left of the one before
+when playing = 1 and resting = 0 and left = 0:
+    if wave >= 1:
+        for players where in $arena:
+            coins += 5
+            playsound random.levelup @s
+    if wave >= 5:
+        playing = 0
+        title "You won!"
+        for players where in $arena:
+            give @s diamond 3
+    else:
+        resting = 1
+        wave += 1
+        title "Wave {wave}"
+    wait 3 seconds
+    if playing = 1:
+        repeat i from 1 to 5:
+            if wave >= $i:
+                summon husk $(i*5 - 15) -60 14
+                summon husk $(15 - i*5) -60 36
+    wait 1 second
+    resting = 0
+
+when playing = 1 and no player in $arena:
+    playing = 0
+    title "Game over"
+    message "You reached wave {wave}."
+    kill @e[type=husk]
